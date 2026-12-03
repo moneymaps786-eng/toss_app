@@ -6,13 +6,14 @@ workflows:
     environment:
       flutter: stable
       xcode: latest
-      vars:
-        APP_PACKAGE_NAME: "com.kashifnawaz.headstails"
+      java: 17
     scripts:
-      - name: Set Java 17
+      - name: Force Java 17
         script: |
-          echo "JAVA_HOME=$(/usr/libexec/java_home -v 17)" >> $CM_ENV
-          echo "Java version set to 17"
+          export JAVA_HOME=$(/usr/libexec/java_home -v 17)
+      - name: Fix Gradle Version
+        script: |
+          echo "distributionUrl=https\://services.gradle.org/distributions/gradle-8.7-bin.zip" > android/gradle/wrapper/gradle-wrapper.properties
       - name: Get Flutter packages
         script: flutter pub get
       - name: Build Android AAB
